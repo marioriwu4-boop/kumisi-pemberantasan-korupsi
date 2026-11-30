@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIPEG KPK | Dashboard</title><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">K</div><div><strong>SIPEG</strong><small>SIMULASI KPK</small></div></div>
+    <nav>
+      <a class="active" href="index.html">▦ <span>Dashboard</span></a>
+      <a href="pegawai.html">♙ <span>Data Pegawai</span></a>
+      <a href="jabatan.html">▤ <span>Data Jabatan</span></a>
+      <a href="kehadiran.html">◷ <span>Kehadiran</span></a>
+      <a href="laporan.html">▥ <span>Laporan</span></a>
+    </nav>
+    <div class="sidebar-note">Aplikasi demonstrasi<br>Data pegawai bersifat fiktif.</div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><p class="eyebrow">SISTEM INFORMASI KEPEGAWAIAN</p><h1>Dashboard</h1></div><div class="user-chip"><span class="avatar">A</span><span><b>Administrator</b><small>Pengelola Sistem</small></span></div></header>
+    <section class="welcome"><div><p class="eyebrow light">PORTAL ADMINISTRASI</p><h2>Selamat datang di SIPEG</h2><p>Kelola data kepegawaian dalam satu tempat dengan mudah.</p></div><div class="welcome-symbol">✦</div></section>
+    <section class="stats">
+      <article class="stat-card"><div class="stat-icon blue">♙</div><p>Total Pegawai</p><h2 id="totalPegawai">0</h2><small>Data pegawai terdaftar</small></article>
+      <article class="stat-card"><div class="stat-icon green">▤</div><p>Jenis Jabatan</p><h2 id="totalJabatan">0</h2><small>Jabatan dalam sistem</small></article>
+      <article class="stat-card"><div class="stat-icon orange">◷</div><p>Hadir Hari Ini</p><h2 id="totalHadir">0</h2><small>Catatan kehadiran</small></article>
+    </section>
+    <section class="panel"><div class="panel-heading"><div><h3>Pegawai Terbaru</h3><p>Daftar pegawai yang tersimpan dalam sistem</p></div><a class="btn btn-primary" href="pegawai.html">Kelola Pegawai</a></div>
+      <div class="table-wrap"><table><thead><tr><th>NIP SIMULASI</th><th>NAMA PEGAWAI</th><th>JABATAN</th><th>UNIT KERJA</th></tr></thead><tbody id="dashboardRows"></tbody></table></div>
+    </section>
+    <footer>© 2026 SIPEG KPK — Proyek demonstrasi, bukan aplikasi resmi KPK.</footer>
+  </main><script src="js/script.js"></script>
+</body></html>
