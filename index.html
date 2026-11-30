@@ -1,704 +1,277 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SIPEG KPK - Sistem Informasi Kepegawaian</title>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: #f1f5f9;
-    color: #243447;
-}
-
-.sidebar {
-    width: 240px;
-    height: 100vh;
-    position: fixed;
-    background: #123653;
-    color: white;
-    padding: 25px 15px;
-}
-
-.sidebar h2 {
-    text-align: center;
-    margin-bottom: 35px;
-}
-
-.sidebar button {
-    display: block;
-    width: 100%;
-    padding: 14px;
-    margin-bottom: 8px;
-    border: none;
-    background: transparent;
-    color: white;
-    text-align: left;
-    cursor: pointer;
-    border-radius: 7px;
-}
-
-.sidebar button:hover,
-.sidebar button.active {
-    background: #28729c;
-}
-
-.main {
-    margin-left: 240px;
-    padding: 30px;
-}
-
-header {
-    margin-bottom: 25px;
-}
-
-header h1 {
-    color: #123653;
-}
-
-.page {
-    display: none;
-}
-
-.page.active {
-    display: block;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    margin: 20px 0;
-}
-
-.card {
-    background: white;
-    padding: 25px;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px #00000010;
-}
-
-.card h2 {
-    color: #176b9b;
-    margin-top: 12px;
-}
-
-.panel {
-    background: white;
-    padding: 22px;
-    border-radius: 10px;
-    margin-bottom: 20px;
-}
-
-button.primary {
-    background: #176b9b;
-    color: white;
-    border: none;
-    padding: 11px 17px;
-    border-radius: 6px;
-    cursor: pointer;
-}
-
-button.danger {
-    background: #dc4545;
-    color: white;
-    border: none;
-    padding: 7px;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-button.edit {
-    background: #e8a32e;
-    color: white;
-    border: none;
-    padding: 7px;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-input, select {
-    padding: 11px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    width: 100%;
-    margin: 8px 0 15px;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 15px;
-}
-
-th, td {
-    padding: 12px;
-    border-bottom: 1px solid #eee;
-    text-align: left;
-    font-size: 13px;
-}
-
-th {
-    background: #eaf1f7;
-}
-
-.table-wrap {
-    overflow-x: auto;
-}
-
-.form-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-}
-
-@media(max-width:700px) {
-    .sidebar {
-        width: 100%;
-        height: auto;
-        position: relative;
-    }
-
-    .main {
-        margin-left: 0;
-        padding: 15px;
-    }
-
-    .cards {
-        grid-template-columns: 1fr;
-    }
-
-    .form-grid {
-        grid-template-columns: 1fr;
-    }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIPEG - Komisi Pemberantasan Korupsi</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<div class="sidebar">
-    <h2>SIPEG KPK</h2>
-
-    <button class="active" onclick="bukaHalaman('dashboard',this)">
-        Dashboard
-    </button>
-
-    <button onclick="bukaHalaman('pegawai',this)">
-        Data Pegawai
-    </button>
-
-    <button onclick="bukaHalaman('jabatan',this)">
-        Data Jabatan
-    </button>
-
-    <button onclick="bukaHalaman('kehadiran',this)">
-        Kehadiran
-    </button>
-
-    <button onclick="bukaHalaman('laporan',this)">
-        Laporan
-    </button>
-</div>
-
-<div class="main">
-
-<header>
-    <h1 id="judul">Dashboard</h1>
-    <p>Sistem Informasi Kepegawaian - Studi Kasus KPK</p>
-</header>
-
-<!-- DASHBOARD -->
-<section id="dashboard" class="page active">
-
-    <div class="panel">
-        <h2>Selamat Datang di SIPEG KPK</h2>
-        <p>Sistem Informasi Pengelolaan Data Kepegawaian.</p>
+  <aside class="sidebar">
+    <div class="brand">
+      <strong>SIPEG</strong>
+      <small>KOMISI PEMBERANTASAN KORUPSI</small>
     </div>
 
-    <div class="cards">
-        <div class="card">
-            Total Pegawai
-            <h2 id="jumlahPegawai">60</h2>
-        </div>
+    <nav>
+      <a href="#" class="nav-link active" data-page="dashboard">▦ Dashboard</a>
+      <a href="#" class="nav-link" data-page="pegawai">♙ Data Pegawai</a>
+      <a href="#" class="nav-link" data-page="jabatan">▤ Data Jabatan</a>
+      <a href="#" class="nav-link" data-page="kehadiran">◷ Kehadiran</a>
+      <a href="#" class="nav-link" data-page="laporan">▥ Laporan</a>
+    </nav>
 
-        <div class="card">
-            Total Jabatan
-            <h2>5</h2>
-        </div>
-
-        <div class="card">
-            Total Kehadiran
-            <h2 id="jumlahHadir">0</h2>
-        </div>
+    <div class="sidebar-note">
+      Aplikasi demonstrasi<br>
+      Data pegawai bersifat fiktif.
     </div>
+  </aside>
 
-    <div class="panel">
-        <h3>Informasi Sistem</h3>
-        <p>Kelola data pegawai, jabatan, kehadiran, dan laporan melalui menu di sebelah kiri.</p>
-    </div>
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">SISTEM INFORMASI KEPEGAWAIAN</p>
+        <h1 id="pageTitle">Dashboard</h1>
+      </div>
+      <b>Administrator</b>
+    </header>
 
-</section>
+    <!-- DASHBOARD -->
+    <section class="page active" id="page-dashboard">
 
-<!-- DATA PEGAWAI -->
-<section id="pegawai" class="page">
+      <div class="welcome">
+        <p>PORTAL ADMINISTRASI</p>
+        <h2>Selamat datang di SIPEG</h2>
+        <p>Kelola data kepegawaian dalam satu tempat dengan mudah.</p>
+      </div>
 
-    <div class="panel">
+      <div class="stats">
+        <div class="stat-card">
+          <p>Total Pegawai</p>
+          <h2 id="totalPegawai">0</h2>
+          <small>Data pegawai terdaftar</small>
+        </div>
 
-        <h2>Data Pegawai</h2>
-        <br>
+        <div class="stat-card">
+          <p>Jenis Jabatan</p>
+          <h2 id="totalJabatan">0</h2>
+          <small>Jabatan dalam sistem</small>
+        </div>
 
-        <button class="primary" onclick="tambahPegawai()">
+        <div class="stat-card">
+          <p>Hadir Hari Ini</p>
+          <h2 id="totalHadir">0</h2>
+          <small>Catatan kehadiran</small>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-heading">
+          <div>
+            <h3>Pegawai Terbaru</h3>
+            <p>Daftar pegawai tersimpan</p>
+          </div>
+          <button class="btn btn-primary" data-go="pegawai">
+            Kelola Pegawai
+          </button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>NIP</th>
+                <th>NAMA</th>
+                <th>JABATAN</th>
+                <th>UNIT KERJA</th>
+                <th>AKSI</th>
+              </tr>
+            </thead>
+            <tbody id="dashboardRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATA PEGAWAI -->
+    <section class="page" id="page-pegawai">
+      <div class="panel">
+        <div class="panel-heading">
+          <div>
+            <h3>Data Pegawai</h3>
+            <p>Daftar personel dan biodata pegawai</p>
+          </div>
+          <button class="btn btn-primary" id="addEmployee">
             + Tambah Pegawai
-        </button>
-
-        <br><br>
-
-        <input
-            type="text"
-            id="pencarian"
-            placeholder="Cari nama atau NIP pegawai..."
-            oninput="tampilkanPegawai()"
-        >
-
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>No</th>
-                        <th>NIP</th>
-                        <th>Nama Pegawai</th>
-                        <th>Jabatan</th>
-                        <th>Unit Kerja</th>
-                        <th>Aksi</th>
-                    </tr>
-                </thead>
-
-                <tbody id="tabelPegawai"></tbody>
-            </table>
+          </button>
         </div>
 
-    </div>
+        <input id="searchEmployee"
+          placeholder="Cari nama, NIP, jabatan, atau unit kerja...">
 
-</section>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>NIP</th>
+                <th>NAMA PEGAWAI</th>
+                <th>EMAIL</th>
+                <th>JABATAN</th>
+                <th>UNIT KERJA</th>
+                <th>AKSI</th>
+              </tr>
+            </thead>
+            <tbody id="employeeRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
-<!-- JABATAN -->
-<section id="jabatan" class="page">
+    <!-- DATA JABATAN -->
+    <section class="page" id="page-jabatan">
+      <div class="panel">
+        <h3>Data Jabatan</h3>
+        <p>Pilih jabatan untuk melihat detail dan pegawainya.</p>
+        <div class="role-grid" id="roleGrid"></div>
+      </div>
+    </section>
 
-    <div class="panel">
-        <h2>Data Jabatan</h2>
-        <br>
+    <!-- KEHADIRAN -->
+    <section class="page" id="page-kehadiran">
+      <div class="panel">
+        <h3>Catat Kehadiran</h3>
 
-        <table>
-            <tr>
-                <th>No</th>
-                <th>Nama Jabatan</th>
-            </tr>
+        <form id="attendanceForm" class="attendance-form">
+          <label>Nama Pegawai
+            <select id="attendanceEmployee" required></select>
+          </label>
 
-            <tr><td>1</td><td>Analis</td></tr>
-            <tr><td>2</td><td>Administrasi</td></tr>
-            <tr><td>3</td><td>Staf</td></tr>
-            <tr><td>4</td><td>Pengelola Data</td></tr>
-            <tr><td>5</td><td>Koordinator</td></tr>
-        </table>
-    </div>
+          <label>Tanggal
+            <input id="attendanceDate" type="date" required>
+          </label>
 
-</section>
+          <label>Status
+            <select id="attendanceStatus">
+              <option>Hadir</option>
+              <option>Izin</option>
+              <option>Sakit</option>
+              <option>Alpa</option>
+            </select>
+          </label>
 
-<!-- KEHADIRAN -->
-<section id="kehadiran" class="page">
+          <button class="btn btn-primary" type="submit">
+            Simpan
+          </button>
+        </form>
+      </div>
 
-    <div class="panel">
-
-        <h2>Data Kehadiran</h2>
-        <br>
-
-        <label>Nama Pegawai</label>
-        <select id="namaHadir"></select>
-
-        <label>Tanggal</label>
-        <input type="date" id="tanggalHadir">
-
-        <label>Status</label>
-        <select id="statusHadir">
-            <option>Hadir</option>
-            <option>Izin</option>
-            <option>Sakit</option>
-            <option>Alpa</option>
-        </select>
-
-        <button class="primary" onclick="simpanKehadiran()">
-            Simpan Kehadiran
-        </button>
-
-    </div>
-
-    <div class="panel">
+      <div class="panel">
         <h3>Riwayat Kehadiran</h3>
-
         <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Tanggal</th>
-                        <th>Nama</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-
-                <tbody id="tabelHadir"></tbody>
-            </table>
+          <table>
+            <thead>
+              <tr>
+                <th>TANGGAL</th>
+                <th>NAMA</th>
+                <th>STATUS</th>
+              </tr>
+            </thead>
+            <tbody id="attendanceRows"></tbody>
+          </table>
         </div>
+      </div>
+    </section>
+
+    <!-- LAPORAN -->
+    <section class="page" id="page-laporan">
+      <div class="stats">
+        <div class="stat-card">
+          <p>Total Pegawai</p>
+          <h2 id="reportEmployees">0</h2>
+        </div>
+        <div class="stat-card">
+          <p>Total Kehadiran</p>
+          <h2 id="reportAttendance">0</h2>
+        </div>
+        <div class="stat-card">
+          <p>Jenis Jabatan</p>
+          <h2 id="reportRoles">0</h2>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Rekap Pegawai per Jabatan</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>JABATAN</th>
+              <th>JUMLAH PEGAWAI</th>
+            </tr>
+          </thead>
+          <tbody id="reportRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 SIPEG - Komisi Pemberantasan Korupsi
+    </footer>
+  </main>
+
+  <!-- MODAL BIODATA -->
+  <div class="modal hidden" id="detailModal">
+    <div class="modal-card detail-card">
+      <div class="modal-head">
+        <h3 id="detailTitle">Biodata Utuh</h3>
+        <button class="close" data-close="detailModal">×</button>
+      </div>
+      <div id="detailContent"></div>
     </div>
+  </div>
 
-</section>
+  <!-- MODAL TAMBAH / EDIT PEGAWAI -->
+  <div class="modal hidden" id="employeeModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="employeeFormTitle">Tambah Pegawai</h3>
+        <button class="close" data-close="employeeModal">×</button>
+      </div>
 
-<!-- LAPORAN -->
-<section id="laporan" class="page">
+      <form id="employeeForm" class="form-grid">
+        <input type="hidden" id="editIndex">
 
-    <div class="panel">
-        <h2>Laporan Kepegawaian</h2>
-        <br>
+        <label>NIP
+          <input id="nip" required>
+        </label>
 
-        <p>Total Pegawai: <b id="laporanPegawai">60</b></p>
-        <p>Total Catatan Kehadiran: <b id="laporanHadir">0</b></p>
+        <label>Nama Lengkap
+          <input id="nama" required>
+        </label>
 
-        <br>
+        <label>Email
+          <input id="email" type="email">
+        </label>
 
-        <button class="primary" onclick="window.print()">
-            Cetak Laporan
-        </button>
+        <label>Jabatan
+          <select id="jabatanSelect"></select>
+        </label>
+
+        <label>Unit Kerja
+          <input id="unit" required>
+        </label>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-light"
+            data-close="employeeModal">Batal</button>
+          <button class="btn btn-primary" type="submit">
+            Simpan Data
+          </button>
+        </div>
+      </form>
     </div>
+  </div>
 
-</section>
-
-</div>
-
-<script>
-
-// DATA AWAL 60 PEGAWAI FIKTIF
-
-const namaPegawai = [
-"Andi Saputra","Siti Rahma","Budi Santoso",
-"Dewi Anggraini","Rizky Pratama","Nur Aisyah",
-"Fajar Hidayat","Rina Oktaviani","Dimas Firmansyah",
-"Putri Maharani","Agus Setiawan","Maya Lestari",
-"Rudi Hartono","Nadia Permata","Arif Wibowo",
-"Intan Puspita","Eko Prasetyo","Lina Marlina",
-"Bayu Kurniawan","Fitri Handayani","Hendra Gunawan",
-"Ayu Safitri","Taufik Akbar","Desi Kartika",
-"Yoga Prakoso","Rani Amelia","Ilham Maulana",
-"Citra Wulandari","Dedi Irawan","Vina Aprilia",
-"Rangga Aditya","Nisa Khairunnisa","Wahyu Ramadhan",
-"Salsa Nabila","Gilang Ramdani","Anisa Putri",
-"Reza Pahlevi","Melati Sari","Fikri Alamsyah",
-"Yuni Astuti","Aldi Kurnia","Larasati Dewi",
-"Doni Firmansyah","Aulia Rahman","Riko Saputra",
-"Tika Pertiwi","Miftahul Huda","Febriansyah Putra",
-"Niken Larasati","Danu Prabowo","Syarif Hidayat",
-"Nanda Prameswari","Irwan Setiawan","Bella Oktavia",
-"Rafi Nugraha","Elsa Maharani","Joko Susilo",
-"Kirana Ayuningtyas","Yusuf Fadillah","Ratna Sari"
-];
-
-const jabatan = [
-    "Analis",
-    "Administrasi",
-    "Staf",
-    "Pengelola Data",
-    "Koordinator"
-];
-
-const unit = [
-    "Pencegahan",
-    "Sekretariat",
-    "Pelayanan",
-    "Penindakan",
-    "Pendidikan dan Peran Serta Masyarakat"
-];
-
-let pegawai = JSON.parse(
-    localStorage.getItem("dataPegawaiKPK") || "null"
-);
-
-if (!pegawai) {
-    pegawai = namaPegawai.map((nama, i) => ({
-        nip: "SIM-" + (1001 + i),
-        nama: nama,
-        jabatan: jabatan[i % 5],
-        unit: unit[i % 5]
-    }));
-}
-
-let kehadiran = JSON.parse(
-    localStorage.getItem("dataKehadiranKPK") || "[]"
-);
-
-function simpanData() {
-    localStorage.setItem(
-        "dataPegawaiKPK",
-        JSON.stringify(pegawai)
-    );
-
-    localStorage.setItem(
-        "dataKehadiranKPK",
-        JSON.stringify(kehadiran)
-    );
-}
-
-// NAVIGASI HALAMAN
-
-function bukaHalaman(id, tombol) {
-
-    document.querySelectorAll(".page").forEach(p => {
-        p.classList.remove("active");
-    });
-
-    document.getElementById(id).classList.add("active");
-
-    document.querySelectorAll(".sidebar button").forEach(b => {
-        b.classList.remove("active");
-    });
-
-    tombol.classList.add("active");
-
-    document.getElementById("judul").innerText =
-        tombol.innerText;
-
-    if (id === "pegawai") tampilkanPegawai();
-    if (id === "kehadiran") tampilkanKehadiran();
-    if (id === "laporan") updateDashboard();
-}
-
-// TAMPILKAN DATA PEGAWAI
-
-function tampilkanPegawai() {
-
-    const cari = document.getElementById("pencarian").value.toLowerCase();
-
-    const tabel = document.getElementById("tabelPegawai");
-
-    tabel.innerHTML = "";
-
-    const hasil = pegawai
-        .map((p, i) => ({...p, index: i}))
-        .filter(p =>
-            p.nama.toLowerCase().includes(cari) ||
-            p.nip.toLowerCase().includes(cari)
-        );
-
-    hasil.forEach((p, i) => {
-
-        tabel.innerHTML += `
-        <tr>
-            <td>${i + 1}</td>
-            <td>${p.nip}</td>
-            <td>${p.nama}</td>
-            <td>${p.jabatan}</td>
-            <td>${p.unit}</td>
-            <td>
-                <button class="edit"
-                    onclick="editPegawai(${p.index})">
-                    Edit
-                </button>
-
-                <button class="danger"
-                    onclick="hapusPegawai(${p.index})">
-                    Hapus
-                </button>
-            </td>
-        </tr>
-        `;
-
-    });
-
-    updateDashboard();
-}
-
-// TAMBAH PEGAWAI
-
-function tambahPegawai() {
-
-    const nama = prompt("Masukkan nama pegawai:");
-
-    if (!nama || !nama.trim()) return;
-
-    const nip = prompt("Masukkan NIP simulasi:");
-
-    if (!nip || !nip.trim()) return;
-
-    if (pegawai.some(p => p.nip === nip.trim())) {
-        alert("NIP sudah digunakan!");
-        return;
-    }
-
-    const pilihan = prompt(
-        "Pilih jabatan:\n1. Analis\n2. Administrasi\n3. Staf\n4. Pengelola Data\n5. Koordinator",
-        "1"
-    );
-
-    const j = Number(pilihan);
-
-    if (!Number.isInteger(j) || j < 1 || j > 5) {
-        alert("Pilihan jabatan tidak valid.");
-        return;
-    }
-
-    const unitKerja = prompt("Masukkan unit kerja:");
-
-    if (!unitKerja || !unitKerja.trim()) return;
-
-    pegawai.push({
-        nip: nip.trim(),
-        nama: nama.trim(),
-        jabatan: jabatan[j - 1],
-        unit: unitKerja.trim()
-    });
-
-    simpanData();
-    tampilkanPegawai();
-
-    alert("Data pegawai berhasil ditambahkan!");
-}
-
-// EDIT PEGAWAI
-
-function editPegawai(index) {
-
-    const p = pegawai[index];
-
-    const nama = prompt("Edit nama pegawai:", p.nama);
-
-    if (nama === null || !nama.trim()) return;
-
-    const unitKerja = prompt("Edit unit kerja:", p.unit);
-
-    if (unitKerja === null || !unitKerja.trim()) return;
-
-    p.nama = nama.trim();
-    p.unit = unitKerja.trim();
-
-    simpanData();
-    tampilkanPegawai();
-
-    alert("Data berhasil diperbarui!");
-}
-
-// HAPUS PEGAWAI
-
-function hapusPegawai(index) {
-
-    if (confirm("Apakah Anda yakin ingin menghapus pegawai ini?")) {
-
-        pegawai.splice(index, 1);
-
-        simpanData();
-        tampilkanPegawai();
-
-        alert("Data berhasil dihapus!");
-    }
-}
-
-// KEHADIRAN
-
-function tampilkanKehadiran() {
-
-    const select = document.getElementById("namaHadir");
-
-    select.innerHTML = pegawai.map(p =>
-        `<option value="${p.nip}">${p.nama}</option>`
-    ).join("");
-
-    document.getElementById("tanggalHadir").value =
-        new Date().toISOString().slice(0, 10);
-
-    const tabel = document.getElementById("tabelHadir");
-
-    tabel.innerHTML = kehadiran.map(k => `
-        <tr>
-            <td>${k.tanggal}</td>
-            <td>${k.nama}</td>
-            <td>${k.status}</td>
-        </tr>
-    `).join("");
-}
-
-function simpanKehadiran() {
-
-    const nip = document.getElementById("namaHadir").value;
-
-    const p = pegawai.find(x => x.nip === nip);
-
-    if (!p) {
-        alert("Data pegawai belum tersedia.");
-        return;
-    }
-
-    const tanggal = document.getElementById("tanggalHadir").value;
-
-    if (!tanggal) {
-        alert("Pilih tanggal terlebih dahulu.");
-        return;
-    }
-
-    const status = document.getElementById("statusHadir").value;
-
-    const data = {
-        nip: p.nip,
-        nama: p.nama,
-        tanggal: tanggal,
-        status: status
-    };
-
-    const index = kehadiran.findIndex(k =>
-        k.nip === nip && k.tanggal === tanggal
-    );
-
-    if (index >= 0) {
-        kehadiran[index] = data;
-    } else {
-        kehadiran.push(data);
-    }
-
-    simpanData();
-    tampilkanKehadiran();
-    updateDashboard();
-
-    alert("Kehadiran berhasil disimpan!");
-}
-
-// DASHBOARD DAN LAPORAN
-
-function updateDashboard() {
-
-    document.getElementById("jumlahPegawai").innerText =
-        pegawai.length;
-
-    document.getElementById("jumlahHadir").innerText =
-        kehadiran.filter(k => k.status === "Hadir").length;
-
-    document.getElementById("laporanPegawai").innerText =
-        pegawai.length;
-
-    document.getElementById("laporanHadir").innerText =
-        kehadiran.length;
-}
-
-// JALANKAN APLIKASI
-
-simpanData();
-tampilkanPegawai();
-updateDashboard();
-
-</script>
-
+  <script src="script.js"></script>
 </body>
 </html>
