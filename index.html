@@ -1,32 +1,13 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SIPEG KPK | Dashboard</title><link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <aside class="sidebar">
-    <div class="brand"><div class="brand-mark">K</div><div><strong>SIPEG</strong><small>SIMULASI KPK</small></div></div>
-    <nav>
-      <a class="active" href="index.html">▦ <span>Dashboard</span></a>
-      <a href="pegawai.html">♙ <span>Data Pegawai</span></a>
-      <a href="jabatan.html">▤ <span>Data Jabatan</span></a>
-      <a href="kehadiran.html">◷ <span>Kehadiran</span></a>
-      <a href="laporan.html">▥ <span>Laporan</span></a>
-    </nav>
-    <div class="sidebar-note">Aplikasi demonstrasi<br>Data pegawai bersifat fiktif.</div>
-  </aside>
-  <main class="main">
-    <header class="topbar"><div><p class="eyebrow">SISTEM INFORMASI KEPEGAWAIAN</p><h1>Dashboard</h1></div><div class="user-chip"><span class="avatar">A</span><span><b>Administrator</b><small>Pengelola Sistem</small></span></div></header>
-    <section class="welcome"><div><p class="eyebrow light">PORTAL ADMINISTRASI</p><h2>Selamat datang di SIPEG</h2><p>Kelola data kepegawaian dalam satu tempat dengan mudah.</p></div><div class="welcome-symbol">✦</div></section>
-    <section class="stats">
-      <article class="stat-card"><div class="stat-icon blue">♙</div><p>Total Pegawai</p><h2 id="totalPegawai">0</h2><small>Data pegawai terdaftar</small></article>
-      <article class="stat-card"><div class="stat-icon green">▤</div><p>Jenis Jabatan</p><h2 id="totalJabatan">0</h2><small>Jabatan dalam sistem</small></article>
-      <article class="stat-card"><div class="stat-icon orange">◷</div><p>Hadir Hari Ini</p><h2 id="totalHadir">0</h2><small>Catatan kehadiran</small></article>
-    </section>
-    <section class="panel"><div class="panel-heading"><div><h3>Pegawai Terbaru</h3><p>Daftar pegawai yang tersimpan dalam sistem</p></div><a class="btn btn-primary" href="pegawai.html">Kelola Pegawai</a></div>
-      <div class="table-wrap"><table><thead><tr><th>NIP SIMULASI</th><th>NAMA PEGAWAI</th><th>JABATAN</th><th>UNIT KERJA</th></tr></thead><tbody id="dashboardRows"></tbody></table></div>
-    </section>
-    <footer>© 2026 SIPEG KPK — Proyek demonstrasi, bukan aplikasi resmi KPK.</footer>
-  </main><script src="js/script.js"></script>
-</body></html>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SIPEG KPK - Dashboard</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<aside><div class="brand">SIPEG<small>SIMULASI KPK</small></div><nav>
+<button class="active" data-page="dashboard">▦ Dashboard</button><button data-page="pegawai">♙ Data Pegawai</button><button data-page="jabatan">▤ Data Jabatan</button><button data-page="kehadiran">◷ Kehadiran</button><button data-page="laporan">▥ Laporan</button></nav><p class="muted" style="color:#b8ccda;margin-top:40px">Aplikasi demonstrasi<br>Data pegawai fiktif.</p></aside>
+<main><header><div><div class="muted">SISTEM INFORMASI KEPEGAWAIAN</div><h1 id="title">Dashboard</h1></div><b>Administrator</b></header>
+<section id="dashboard" class="page active"><div class="welcome"><div class="muted" style="color:#c5ddeb">PORTAL ADMINISTRASI</div><h2>Selamat datang di SIPEG</h2><p>Kelola data kepegawaian dalam satu tempat dengan mudah.</p></div><div class="stats"><div class="card">Total Pegawai<h2 id="total">60</h2><span class="muted">Data pegawai terdaftar</span></div><div class="card">Jenis Jabatan<h2 id="jobcount">5</h2><span class="muted">Jabatan dalam sistem</span></div><div class="card">Hadir Hari Ini<h2 id="present">0</h2><span class="muted">Catatan kehadiran</span></div></div><div class="panel"><div class="panelhead"><div><h3>Pegawai Terbaru</h3><span class="muted">Daftar pegawai tersimpan</span></div><button class="primary" onclick="show('pegawai')">Kelola Pegawai</button></div><div class="tablewrap"><table><thead><tr><th>NIP</th><th>NAMA</th><th>JABATAN</th><th>UNIT KERJA</th></tr></thead><tbody id="latest"></tbody></table></div></div></section>
+<section id="pegawai" class="page"><div class="panel"><div class="panelhead"><div><h3>Data Pegawai</h3><span class="muted">60 data awal pegawai simulasi</span></div><button class="primary" onclick="openModal()">+ Tambah Pegawai</button></div><input id="search" placeholder="Cari nama, NIP, atau unit kerja..." oninput="renderEmployees()"><div class="tablewrap"><table><thead><tr><th>NIP</th><th>NAMA</th><th>EMAIL</th><th>JABATAN</th><th>UNIT</th><th>AKSI</th></tr></thead><tbody id="rows"></tbody></table></div></div></section>
+<section id="jabatan" class="page"><div class="panel"><h3>Data Jabatan</h3><p class="muted">Daftar jenis jabatan dalam aplikasi simulasi.</p><div class="grid" id="roles"></div></div></section>
+<section id="kehadiran" class="page"><div class="panel"><h3>Catat Kehadiran</h3><form onsubmit="attendanceSave(event)"><label>Tanggal<input type="date" id="date" required></label><label>Nama Pegawai<select id="person"></select></label><label>Status<select id="status"><option>Hadir</option><option>Izin</option><option>Sakit</option><option>Alpa</option></select></label><button class="primary">Simpan Kehadiran</button></form></div><div class="panel"><h3>Riwayat Kehadiran</h3><div class="tablewrap"><table><thead><tr><th>TANGGAL</th><th>NAMA</th><th>STATUS</th></tr></thead><tbody id="attRows"></tbody></table></div></div></section>
+<section id="laporan" class="page"><div class="stats"><div class="card">Total Pegawai<h2 id="repTotal">60</h2></div><div class="card">Catatan Presensi<h2 id="repAtt">0</h2></div><div class="card">Jenis Jabatan<h2>5</h2></div></div><div class="panel"><div class="panelhead"><h3>Rekapitulasi Pegawai</h3><button class="primary" onclick="print()">Cetak Laporan</button></div><table><thead><tr><th>JABATAN</th><th>JUMLAH PEGAWAI</th></tr></thead><tbody id="repRows"></tbody></table></div></section>
+<footer>© 2026 SIPEG KPK — Proyek demonstrasi, bukan aplikasi resmi KPK.</footer></main>
+<div class="modal" id="modal"><div class="modalbox"><div class="panelhead"><h3 id="modalTitle">Tambah Pegawai</h3><button onclick="closeModal()">✕</button></div><form onsubmit="saveEmployee(event)"><input type="hidden" id="idx"><label>NIP Simulasi<input id="nip" required></label><label>Nama Lengkap<input id="nama" required></label><label>Email<input id="email" type="email"></label><label>Jabatan<select id="jabatan"><option>Analis</option><option>Administrasi</option><option>Staf</option><option>Pengelola Data</option><option>Koordinator</option></select></label><label>Unit Kerja<input id="unit" required></label><button class="primary">Simpan Data</button></form></div></div>
+<script src="script.js"></script></body></html>
