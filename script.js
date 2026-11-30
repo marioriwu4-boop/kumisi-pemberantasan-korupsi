@@ -1,23 +1,696 @@
-const initial=[{"nip": "SIM-1001", "nama": "Andi Saputra", "email": "andi.saputra@contoh.id", "jabatan": "Analis", "unit": "Pencegahan"}, {"nip": "SIM-1002", "nama": "Siti Rahma", "email": "siti.rahma@contoh.id", "jabatan": "Administrasi", "unit": "Sekretariat"}, {"nip": "SIM-1003", "nama": "Budi Santoso", "email": "budi.santoso@contoh.id", "jabatan": "Staf", "unit": "Pelayanan"}, {"nip": "SIM-1004", "nama": "Dewi Anggraini", "email": "dewi.anggraini@contoh.id", "jabatan": "Pengelola Data", "unit": "Penindakan"}, {"nip": "SIM-1005", "nama": "Rizky Pratama", "email": "rizky.pratama@contoh.id", "jabatan": "Koordinator", "unit": "Pendidikan dan Peran Serta Masyarakat"}, {"nip": "SIM-1006", "nama": "Nur Aisyah", "email": "nur.aisyah@contoh.id", "jabatan": "Analis", "unit": "Pencegahan"}, {"nip": "SIM-1007", "nama": "Fajar Hidayat", "email": "fajar.hidayat@contoh.id", "jabatan": "Administrasi", "unit": "Sekretariat"}, {"nip": "SIM-1008", "nama": "Rina Oktaviani", "email": "rina.oktaviani@contoh.id", "jabatan": "Staf", "unit": "Pelayanan"}, {"nip": "SIM-1009", "nama": "Dimas Firmansyah", "email": "dimas.firmansyah@contoh.id", "jabatan": "Pengelola Data", "unit": "Penindakan"}, {"nip": "SIM-1010", "nama": "Putri Maharani", "email": "putri.maharani@contoh.id", "jabatan": "Koordinator", "unit": "Pendidikan dan Peran Serta Masyarakat"}, {"nip": "SIM-1011", "nama": "Agus Setiawan", "email": "agus.setiawan@contoh.id", "jabatan": "Analis", "unit": "Pencegahan"}, {"nip": "SIM-1012", "nama": "Maya Lestari", "email": "maya.lestari@contoh.id", "jabatan": "Administrasi", "unit": "Sekretariat"}, {"nip": "SIM-1013", "nama": "Rudi Hartono", "email": "rudi.hartono@contoh.id", "jabatan": "Staf", "unit": "Pelayanan"}, {"nip": "SIM-1014", "nama": "Nadia Permata", "email": "nadia.permata@contoh.id", "jabatan": "Pengelola Data", "unit": "Penindakan"}, {"nip": "SIM-1015", "nama": "Arif Wibowo", "email": "arif.wibowo@contoh.id", "jabatan": "Koordinator", "unit": "Pendidikan dan Peran Serta Masyarakat"}, {"nip": "SIM-1016", "nama": "Intan Puspita", "email": "intan.puspita@contoh.id", "jabatan": "Analis", "unit": "Pencegahan"}, {"nip": "SIM-1017", "nama": "Eko Prasetyo", "email": "eko.prasetyo@contoh.id", "jabatan": "Administrasi", "unit": "Sekretariat"}, {"nip": "SIM-1018", "nama": "Lina Marlina", "email": "lina.marlina@contoh.id", "jabatan": "Staf", "unit": "Pelayanan"}, {"nip": "SIM-1019", "nama": "Bayu Kurniawan", "email": "bayu.kurniawan@contoh.id", "jabatan": "Pengelola Data", "unit": "Penindakan"}, {"nip": "SIM-1020", "nama": "Fitri Handayani", "email": "fitri.handayani@contoh.id", "jabatan": "Koordinator", "unit": "Pendidikan dan Peran Serta Masyarakat"}, {"nip": "SIM-1021", "nama": "Hendra Gunawan", "email": "hendra.gunawan@contoh.id", "jabatan": "Analis", "unit": "Pencegahan"}, {"nip": "SIM-1022", "nama": "Ayu Safitri", "email": "ayu.safitri@contoh.id", "jabatan": "Administrasi", "unit": "Sekretariat"}, {"nip": "SIM-1023", "nama": "Taufik Akbar", "email": "taufik.akbar@contoh.id", "jabatan": "Staf", "unit": "Pelayanan"}, {"nip": "SIM-1024", "nama": "Desi Kartika", "email": "desi.kartika@contoh.id", "jabatan": "Pengelola Data", "unit": "Penindakan"}, {"nip": "SIM-1025", "nama": "Yoga Prakoso", "email": "yoga.prakoso@contoh.id", "jabatan": "Koordinator", "unit": "Pendidikan dan Peran Serta Masyarakat"}, {"nip": "SIM-1026", "nama": "Rani Amelia", "email": "rani.amelia@contoh.id", "jabatan": "Analis", "unit": "Pencegahan"}, {"nip": "SIM-1027", "nama": "Ilham Maulana", "email": "ilham.maulana@contoh.id", "jabatan": "Administrasi", "unit": "Sekretariat"}, {"nip": "SIM-1028", "nama": "Citra Wulandari", "email": "citra.wulandari@contoh.id", "jabatan": "Staf", "unit": "Pelayanan"}, {"nip": "SIM-1029", "nama": "Dedi Irawan", "email": "dedi.irawan@contoh.id", "jabatan": "Pengelola Data", "unit": "Penindakan"}, {"nip": "SIM-1030", "nama": "Vina Aprilia", "email": "vina.aprilia@contoh.id", "jabatan": "Koordinator", "unit": "Pendidikan dan Peran Serta Masyarakat"}, {"nip": "SIM-1031", "nama": "Rangga Aditya", "email": "rangga.aditya@contoh.id", "jabatan": "Analis", "unit": "Pencegahan"}, {"nip": "SIM-1032", "nama": "Nisa Khairunnisa", "email": "nisa.khairunnisa@contoh.id", "jabatan": "Administrasi", "unit": "Sekretariat"}, {"nip": "SIM-1033", "nama": "Wahyu Ramadhan", "email": "wahyu.ramadhan@contoh.id", "jabatan": "Staf", "unit": "Pelayanan"}, {"nip": "SIM-1034", "nama": "Salsa Nabila", "email": "salsa.nabila@contoh.id", "jabatan": "Pengelola Data", "unit": "Penindakan"}, {"nip": "SIM-1035", "nama": "Gilang Ramdani", "email": "gilang.ramdani@contoh.id", "jabatan": "Koordinator", "unit": "Pendidikan dan Peran Serta Masyarakat"}, {"nip": "SIM-1036", "nama": "Anisa Putri", "email": "anisa.putri@contoh.id", "jabatan": "Analis", "unit": "Pencegahan"}, {"nip": "SIM-1037", "nama": "Reza Pahlevi", "email": "reza.pahlevi@contoh.id", "jabatan": "Administrasi", "unit": "Sekretariat"}, {"nip": "SIM-1038", "nama": "Melati Sari", "email": "melati.sari@contoh.id", "jabatan": "Staf", "unit": "Pelayanan"}, {"nip": "SIM-1039", "nama": "Fikri Alamsyah", "email": "fikri.alamsyah@contoh.id", "jabatan": "Pengelola Data", "unit": "Penindakan"}, {"nip": "SIM-1040", "nama": "Yuni Astuti", "email": "yuni.astuti@contoh.id", "jabatan": "Koordinator", "unit": "Pendidikan dan Peran Serta Masyarakat"}, {"nip": "SIM-1041", "nama": "Aldi Kurnia", "email": "aldi.kurnia@contoh.id", "jabatan": "Analis", "unit": "Pencegahan"}, {"nip": "SIM-1042", "nama": "Larasati Dewi", "email": "larasati.dewi@contoh.id", "jabatan": "Administrasi", "unit": "Sekretariat"}, {"nip": "SIM-1043", "nama": "Doni Firmansyah", "email": "doni.firmansyah@contoh.id", "jabatan": "Staf", "unit": "Pelayanan"}, {"nip": "SIM-1044", "nama": "Aulia Rahman", "email": "aulia.rahman@contoh.id", "jabatan": "Pengelola Data", "unit": "Penindakan"}, {"nip": "SIM-1045", "nama": "Riko Saputra", "email": "riko.saputra@contoh.id", "jabatan": "Koordinator", "unit": "Pendidikan dan Peran Serta Masyarakat"}, {"nip": "SIM-1046", "nama": "Tika Pertiwi", "email": "tika.pertiwi@contoh.id", "jabatan": "Analis", "unit": "Pencegahan"}, {"nip": "SIM-1047", "nama": "Miftahul Huda", "email": "miftahul.huda@contoh.id", "jabatan": "Administrasi", "unit": "Sekretariat"}, {"nip": "SIM-1048", "nama": "Febriansyah Putra", "email": "febriansyah.putra@contoh.id", "jabatan": "Staf", "unit": "Pelayanan"}, {"nip": "SIM-1049", "nama": "Niken Larasati", "email": "niken.larasati@contoh.id", "jabatan": "Pengelola Data", "unit": "Penindakan"}, {"nip": "SIM-1050", "nama": "Danu Prabowo", "email": "danu.prabowo@contoh.id", "jabatan": "Koordinator", "unit": "Pendidikan dan Peran Serta Masyarakat"}, {"nip": "SIM-1051", "nama": "Syarif Hidayat", "email": "syarif.hidayat@contoh.id", "jabatan": "Analis", "unit": "Pencegahan"}, {"nip": "SIM-1052", "nama": "Nanda Prameswari", "email": "nanda.prameswari@contoh.id", "jabatan": "Administrasi", "unit": "Sekretariat"}, {"nip": "SIM-1053", "nama": "Irwan Setiawan", "email": "irwan.setiawan@contoh.id", "jabatan": "Staf", "unit": "Pelayanan"}, {"nip": "SIM-1054", "nama": "Bella Oktavia", "email": "bella.oktavia@contoh.id", "jabatan": "Pengelola Data", "unit": "Penindakan"}, {"nip": "SIM-1055", "nama": "Rafi Nugraha", "email": "rafi.nugraha@contoh.id", "jabatan": "Koordinator", "unit": "Pendidikan dan Peran Serta Masyarakat"}, {"nip": "SIM-1056", "nama": "Elsa Maharani", "email": "elsa.maharani@contoh.id", "jabatan": "Analis", "unit": "Pencegahan"}, {"nip": "SIM-1057", "nama": "Joko Susilo", "email": "joko.susilo@contoh.id", "jabatan": "Administrasi", "unit": "Sekretariat"}, {"nip": "SIM-1058", "nama": "Kirana Ayuningtyas", "email": "kirana.ayuningtyas@contoh.id", "jabatan": "Staf", "unit": "Pelayanan"}, {"nip": "SIM-1059", "nama": "Yusuf Fadillah", "email": "yusuf.fadillah@contoh.id", "jabatan": "Pengelola Data", "unit": "Penindakan"}, {"nip": "SIM-1060", "nama": "Ratna Sari", "email": "ratna.sari@contoh.id", "jabatan": "Koordinator", "unit": "Pendidikan dan Peran Serta Masyarakat"}];
-let employees=JSON.parse(localStorage.getItem('sipeg_final_employees')||'null')||initial;
-let attendance=JSON.parse(localStorage.getItem('sipeg_final_attendance')||'[]');
-const jobs=['Analis','Administrasi','Staf','Pengelola Data','Koordinator'];
-const units=['Pencegahan','Sekretariat','Pelayanan','Penindakan','Pendidikan dan Peran Serta Masyarakat'];
-function persist(){localStorage.setItem('sipeg_final_employees',JSON.stringify(employees));localStorage.setItem('sipeg_final_attendance',JSON.stringify(attendance))}
-function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function show(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.getElementById('title').textContent=({dashboard:'Dashboard',pegawai:'Data Pegawai',jabatan:'Data Jabatan',kehadiran:'Kehadiran',laporan:'Laporan'})[id];if(id==='kehadiran')initAttendance();if(id==='laporan')report();window.scrollTo(0,0)}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.page));
-function dashboard(){document.getElementById('total').textContent=employees.length;document.getElementById('jobcount').textContent=new Set(employees.map(x=>x.jabatan)).size;let today=new Date().toISOString().slice(0,10);document.getElementById('present').textContent=attendance.filter(x=>x.tanggal===today&&x.status==='Hadir').length;document.getElementById('latest').innerHTML=employees.slice(-5).reverse().map(x=>`<tr><td>${safe(x.nip)}</td><td>${safe(x.nama)}</td><td>${safe(x.jabatan)}</td><td>${safe(x.unit)}</td></tr>`).join('')}
-function renderEmployees(){let q=(document.getElementById('search').value||'').toLowerCase();let a=employees.map((x,i)=>({...x,i})).filter(x=>Object.values(x).join(' ').toLowerCase().includes(q));document.getElementById('rows').innerHTML=a.map(x=>`<tr><td>${safe(x.nip)}</td><td>${safe(x.nama)}</td><td>${safe(x.email)}</td><td>${safe(x.jabatan)}</td><td>${safe(x.unit)}</td><td class="actions"><button onclick="edit(${x.i})">Edit</button><button class="del" onclick="del(${x.i})">Hapus</button></td></tr>`).join('')||'<tr><td colspan="6">Data tidak ditemukan.</td></tr>'}
-function openModal(){document.querySelector('#modal form').reset();document.getElementById('idx').value='';document.getElementById('modalTitle').textContent='Tambah Pegawai';document.getElementById('modal').classList.add('show')}
-function closeModal(){document.getElementById('modal').classList.remove('show')}
-function edit(i){let x=employees[i];openModal();document.getElementById('modalTitle').textContent='Edit Pegawai';document.getElementById('idx').value=i;['nip','nama','email','jabatan','unit'].forEach(k=>document.getElementById(k).value=x[k]||'')}
-function saveEmployee(e){e.preventDefault();let i=document.getElementById('idx').value;let x={nip:nip.value.trim(),nama:nama.value.trim(),email:email.value.trim(),jabatan:jabatan.value,unit:unit.value.trim()};if(i===''&&employees.some(a=>a.nip===x.nip)){alert('NIP sudah digunakan');return}if(i==='')employees.push(x);else employees[+i]=x;persist();closeModal();renderAll()}
-function del(i){if(confirm('Hapus data pegawai ini?')){employees.splice(i,1);persist();renderAll()}}
-function initAttendance(){person.innerHTML=employees.map(x=>`<option value="${safe(x.nip)}">${safe(x.nama)} (${safe(x.nip)})</option>`).join('');date.value=new Date().toISOString().slice(0,10);renderAttendance()}
-function attendanceSave(e){e.preventDefault();let p=employees.find(x=>x.nip===person.value);let r={nip:p.nip,nama:p.nama,tanggal:date.value,status:status.value};let i=attendance.findIndex(x=>x.nip===r.nip&&x.tanggal===r.tanggal);if(i<0)attendance.push(r);else attendance[i]=r;persist();renderAttendance();dashboard();alert('Kehadiran disimpan')}
-function renderAttendance(){attRows.innerHTML=attendance.slice().sort((a,b)=>b.tanggal.localeCompare(a.tanggal)).map(x=>`<tr><td>${safe(x.tanggal)}</td><td>${safe(x.nama)}</td><td><span class="status">${safe(x.status)}</span></td></tr>`).join('')||'<tr><td colspan="3">Belum ada catatan.</td></tr>'}
-function report(){repTotal.textContent=employees.length;repAtt.textContent=attendance.length;let c={};employees.forEach(x=>c[x.jabatan]=(c[x.jabatan]||0)+1);repRows.innerHTML=Object.entries(c).map(([k,v])=>`<tr><td>${safe(k)}</td><td>${v}</td></tr>`).join('')}
-function renderAll(){dashboard();renderEmployees();report()}
-document.getElementById('roles').innerHTML=jobs.map((x,i)=>`<div class="role"><b>${x}</b><p class="muted">Unit jabatan simulasi dalam sistem kepegawaian.</p></div>`).join('');
-persist();renderAll();
+// =====================================
+// DATA PEGAWAI DEMONSTRASI
+// =====================================
+
+const seedEmployees = [
+  {nip:"SIM-1001",nama:"Andi Saputra",email:"andi@contoh.id",jabatan:"Analis",unit:"Pencegahan"},
+  {nip:"SIM-1002",nama:"Siti Rahma",email:"siti@contoh.id",jabatan:"Administrasi",unit:"Sekretariat"},
+  {nip:"SIM-1003",nama:"Budi Santoso",email:"budi@contoh.id",jabatan:"Staf",unit:"Pelayanan"},
+  {nip:"SIM-1004",nama:"Dewi Anggraini",email:"dewi@contoh.id",jabatan:"Pengelola Data",unit:"Penindakan"},
+  {nip:"SIM-1005",nama:"Rizky Pratama",email:"rizky@contoh.id",jabatan:"Koordinator",unit:"Pendidikan dan Peran Serta Masyarakat"},
+  {nip:"SIM-1006",nama:"Nur Aisyah",email:"nur@contoh.id",jabatan:"Analis",unit:"Pencegahan"},
+  {nip:"SIM-1007",nama:"Fajar Hidayat",email:"fajar@contoh.id",jabatan:"Administrasi",unit:"Sekretariat"},
+  {nip:"SIM-1008",nama:"Rina Oktaviani",email:"rina@contoh.id",jabatan:"Staf",unit:"Pelayanan"},
+  {nip:"SIM-1009",nama:"Dimas Firmansyah",email:"dimas@contoh.id",jabatan:"Pengelola Data",unit:"Penindakan"},
+  {nip:"SIM-1010",nama:"Putri Maharani",email:"putri@contoh.id",jabatan:"Koordinator",unit:"Pendidikan dan Peran Serta Masyarakat"}
+];
+
+// =====================================
+// DAFTAR JABATAN
+// =====================================
+
+const roles = [
+  ["Analis","Mendukung analisis dan pengolahan informasi."],
+  ["Administrasi","Mendukung kegiatan administrasi perkantoran."],
+  ["Staf","Melaksanakan tugas operasional sesuai unit kerja."],
+  ["Pengelola Data","Mengelola dan memutakhirkan data."],
+  ["Koordinator","Mengkoordinasikan kegiatan dalam unit kerja."]
+];
+
+// =====================================
+// PENYIMPANAN DATA
+// =====================================
+
+function loadData(key, defaultData) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) || defaultData;
+  } catch {
+    return defaultData;
+  }
+}
+
+let employees = loadData("sipeg_employees", seedEmployees);
+let attendance = loadData("sipeg_attendance", []);
+
+const $ = id => document.getElementById(id);
+
+function saveData() {
+  localStorage.setItem(
+    "sipeg_employees",
+    JSON.stringify(employees)
+  );
+
+  localStorage.setItem(
+    "sipeg_attendance",
+    JSON.stringify(attendance)
+  );
+}
+
+// Mengamankan teks yang ditampilkan di HTML
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[char]));
+}
+
+// =====================================
+// NAVIGASI MENU
+// =====================================
+
+function showPage(name) {
+
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.toggle(
+      "active",
+      page.id === "page-" + name
+    );
+  });
+
+  document.querySelectorAll(".nav-link").forEach(link => {
+    link.classList.toggle(
+      "active",
+      link.dataset.page === name
+    );
+  });
+
+  const titles = {
+    dashboard: "Dashboard",
+    pegawai: "Data Pegawai",
+    jabatan: "Data Jabatan",
+    kehadiran: "Kehadiran",
+    laporan: "Laporan"
+  };
+
+  $("pageTitle").textContent = titles[name];
+
+  renderAll();
+}
+
+// =====================================
+// MODAL
+// =====================================
+
+function openModal(id) {
+  $(id).classList.remove("hidden");
+}
+
+function closeModal(id) {
+  $(id).classList.add("hidden");
+}
+
+// =====================================
+// BIODATA PEGAWAI
+// =====================================
+
+function openEmployeeDetail(index) {
+
+  const e = employees[index];
+
+  if (!e) return;
+
+  $("detailTitle").textContent =
+    "Biodata Utuh — " + e.nama;
+
+  $("detailContent").innerHTML = `
+
+    <div class="profile-strip">
+
+      <div class="profile-avatar">
+        ${esc(e.nama.split(/\s+/).map(x => x[0]).slice(0,2).join("").toUpperCase())}
+      </div>
+
+      <div>
+        <h3>${esc(e.nama)}</h3>
+
+        <p>
+          ID: ${esc(e.nip)}
+          · NIP: ${esc(e.nip)}
+        </p>
+
+        <small>Foto profil belum diunggah</small>
+      </div>
+
+    </div>
+
+    <table class="bio-table">
+
+      <tbody>
+
+        <tr>
+          <th>ID PERSONIL</th>
+          <td>${esc(e.nip)}</td>
+        </tr>
+
+        <tr>
+          <th>NIP</th>
+          <td>${esc(e.nip)}</td>
+        </tr>
+
+        <tr>
+          <th>NAMA LENGKAP</th>
+          <td>${esc(e.nama)}</td>
+        </tr>
+
+        <tr>
+          <th>EMAIL</th>
+          <td>${esc(e.email)}</td>
+        </tr>
+
+        <tr>
+          <th>UNIT KERJA</th>
+          <td>${esc(e.unit)}</td>
+        </tr>
+
+        <tr>
+          <th>JABATAN</th>
+          <td>${esc(e.jabatan)}</td>
+        </tr>
+
+        <tr>
+          <th>STATUS</th>
+          <td><span class="status status-hadir">Aktif</span></td>
+        </tr>
+
+      </tbody>
+    </table>
+  `;
+
+  openModal("detailModal");
+}
+
+// =====================================
+// DETAIL JABATAN
+// =====================================
+
+function openRoleDetail(name) {
+
+  const role = roles.find(r => r[0] === name);
+
+  const members = employees.filter(
+    e => e.jabatan === name
+  );
+
+  $("detailTitle").textContent =
+    "Detail Jabatan — " + name;
+
+  $("detailContent").innerHTML = `
+
+    <div class="profile-strip">
+
+      <div class="profile-avatar">▤</div>
+
+      <div>
+        <h3>${esc(name)}</h3>
+        <p>Jabatan dalam SIPEG</p>
+        <small>${esc(role ? role[1] : "")}</small>
+      </div>
+
+    </div>
+
+    <div class="role-summary">
+      <b>${members.length}</b>
+      <span>Pegawai pada jabatan ini</span>
+    </div>
+
+    <div class="table-wrap">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>NIP</th>
+            <th>NAMA PEGAWAI</th>
+            <th>UNIT KERJA</th>
+            <th>AKSI</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          ${
+            members.map(e => {
+              const i = employees.indexOf(e);
+
+              return `
+                <tr>
+                  <td>${esc(e.nip)}</td>
+                  <td>${esc(e.nama)}</td>
+                  <td>${esc(e.unit)}</td>
+                  <td>
+                    <button
+                      class="action-btn"
+                      onclick="openEmployeeDetail(${i})">
+                      Lihat Biodata
+                    </button>
+                  </td>
+                </tr>
+              `;
+            }).join("")
+            || `<tr><td colspan="4">Belum ada pegawai.</td></tr>`
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+  `;
+
+  openModal("detailModal");
+}
+
+// =====================================
+// DASHBOARD
+// =====================================
+
+function renderDashboard() {
+
+  $("totalPegawai").textContent =
+    employees.length;
+
+  $("totalJabatan").textContent =
+    new Set(employees.map(e => e.jabatan)).size;
+
+  const today = new Date().toISOString().slice(0,10);
+
+  $("totalHadir").textContent =
+    attendance.filter(a =>
+      a.tanggal === today &&
+      a.status === "Hadir"
+    ).length;
+
+  $("dashboardRows").innerHTML =
+    employees.slice(-5).reverse().map(e => {
+
+      const i = employees.indexOf(e);
+
+      return `
+        <tr>
+          <td>${esc(e.nip)}</td>
+          <td>${esc(e.nama)}</td>
+          <td>${esc(e.jabatan)}</td>
+          <td>${esc(e.unit)}</td>
+          <td>
+            <button class="action-btn"
+              onclick="openEmployeeDetail(${i})">
+              View
+            </button>
+          </td>
+        </tr>
+      `;
+
+    }).join("");
+}
+
+// =====================================
+// TABEL PEGAWAI
+// =====================================
+
+function renderEmployees() {
+
+  const query =
+    ($("searchEmployee").value || "").toLowerCase();
+
+  const filtered = employees
+    .map((e, i) => ({...e, index:i}))
+    .filter(e =>
+      [
+        e.nip,
+        e.nama,
+        e.email,
+        e.unit,
+        e.jabatan
+      ].join(" ").toLowerCase().includes(query)
+    );
+
+  $("employeeRows").innerHTML =
+    filtered.map(e => `
+
+      <tr>
+        <td>${esc(e.nip)}</td>
+        <td><b>${esc(e.nama)}</b></td>
+        <td>${esc(e.email)}</td>
+        <td>${esc(e.jabatan)}</td>
+        <td>${esc(e.unit)}</td>
+
+        <td>
+
+          <button class="action-btn"
+            onclick="openEmployeeDetail(${e.index})">
+            View
+          </button>
+
+          <button class="action-btn"
+            onclick="editEmployee(${e.index})">
+            Edit
+          </button>
+
+          <button class="action-btn delete"
+            onclick="deleteEmployee(${e.index})">
+            Hapus
+          </button>
+
+        </td>
+      </tr>
+
+    `).join("") ||
+    `<tr><td colspan="6">Data tidak ditemukan.</td></tr>`;
+}
+
+// =====================================
+// TABEL JABATAN
+// =====================================
+
+function renderRoles() {
+
+  $("roleGrid").innerHTML = roles.map(([name, desc]) => `
+
+    <button class="role-card"
+      onclick="openRoleDetail('${name}')">
+
+      <span class="role-icon">▤</span>
+
+      <b>${esc(name)}</b>
+
+      <p>${esc(desc)}</p>
+
+      <small>
+        ${employees.filter(e => e.jabatan === name).length}
+        pegawai · Klik untuk detail →
+      </small>
+
+    </button>
+
+  `).join("");
+}
+
+// =====================================
+// TAMBAH PEGAWAI
+// =====================================
+
+function openEmployeeForm() {
+
+  $("employeeForm").reset();
+
+  $("editIndex").value = "";
+
+  $("employeeFormTitle").textContent =
+    "Tambah Pegawai";
+
+  openModal("employeeModal");
+}
+
+// =====================================
+// EDIT PEGAWAI
+// =====================================
+
+function editEmployee(index) {
+
+  const e = employees[index];
+
+  $("editIndex").value = index;
+
+  $("employeeFormTitle").textContent =
+    "Edit Pegawai";
+
+  $("nip").value = e.nip;
+  $("nama").value = e.nama;
+  $("email").value = e.email;
+  $("jabatanSelect").value = e.jabatan;
+  $("unit").value = e.unit;
+
+  openModal("employeeModal");
+}
+
+// =====================================
+// HAPUS PEGAWAI
+// =====================================
+
+function deleteEmployee(index) {
+
+  if (confirm("Apakah Anda yakin ingin menghapus pegawai ini?")) {
+
+    employees.splice(index, 1);
+
+    saveData();
+
+    renderAll();
+  }
+}
+
+// =====================================
+// KEHADIRAN
+// =====================================
+
+function renderAttendance() {
+
+  $("attendanceRows").innerHTML =
+    attendance.slice().sort((a,b) =>
+      b.tanggal.localeCompare(a.tanggal)
+    ).map(a => `
+
+      <tr>
+        <td>${esc(a.tanggal)}</td>
+        <td>${esc(a.nama)}</td>
+        <td>
+          <span class="status status-${a.status.toLowerCase()}">
+            ${esc(a.status)}
+          </span>
+        </td>
+      </tr>
+
+    `).join("") ||
+    `<tr><td colspan="3">Belum ada catatan kehadiran.</td></tr>`;
+}
+
+// =====================================
+// LAPORAN
+// =====================================
+
+function renderReport() {
+
+  $("reportEmployees").textContent =
+    employees.length;
+
+  $("reportAttendance").textContent =
+    attendance.length;
+
+  $("reportRoles").textContent =
+    roles.length;
+
+  const counts = {};
+
+  employees.forEach(e => {
+    counts[e.jabatan] =
+      (counts[e.jabatan] || 0) + 1;
+  });
+
+  $("reportRows").innerHTML =
+    Object.entries(counts).map(([role, total]) => `
+      <tr>
+        <td>${esc(role)}</td>
+        <td>${total}</td>
+      </tr>
+    `).join("");
+}
+
+// =====================================
+// RENDER SEMUA DATA
+// =====================================
+
+function renderAll() {
+
+  renderDashboard();
+  renderEmployees();
+  renderRoles();
+  renderAttendance();
+  renderReport();
+
+  $("attendanceEmployee").innerHTML =
+    employees.map(e => `
+      <option value="${esc(e.nip)}">
+        ${esc(e.nama)} (${esc(e.nip)})
+      </option>
+    `).join("");
+
+  if (!$("attendanceDate").value) {
+    $("attendanceDate").value =
+      new Date().toISOString().slice(0,10);
+  }
+}
+
+// =====================================
+// SAAT APLIKASI DIBUKA
+// =====================================
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  // Pilihan jabatan
+  $("jabatanSelect").innerHTML =
+    roles.map(([name]) =>
+      `<option>${esc(name)}</option>`
+    ).join("");
+
+  // Navigasi
+  document.querySelectorAll(".nav-link")
+    .forEach(link => {
+
+      link.addEventListener("click", event => {
+        event.preventDefault();
+        showPage(link.dataset.page);
+      });
+
+    });
+
+  // Tombol kelola pegawai
+  document.querySelectorAll("[data-go]")
+    .forEach(button => {
+
+      button.addEventListener("click", () => {
+        showPage(button.dataset.go);
+      });
+
+    });
+
+  // Tombol tutup modal
+  document.querySelectorAll("[data-close]")
+    .forEach(button => {
+
+      button.addEventListener("click", () => {
+        closeModal(button.dataset.close);
+      });
+
+    });
+
+  // Tutup modal jika klik bagian luar
+  document.querySelectorAll(".modal")
+    .forEach(modal => {
+
+      modal.addEventListener("click", event => {
+
+        if (event.target === modal) {
+          closeModal(modal.id);
+        }
+
+      });
+
+    });
+
+  // Tambah pegawai
+  $("addEmployee").addEventListener(
+    "click",
+    openEmployeeForm
+  );
+
+  // Pencarian
+  $("searchEmployee").addEventListener(
+    "input",
+    renderEmployees
+  );
+
+  // Simpan data pegawai
+  $("employeeForm").addEventListener(
+    "submit",
+    event => {
+
+      event.preventDefault();
+
+      const index = $("editIndex").value;
+
+      const item = {
+        nip: $("nip").value.trim(),
+        nama: $("nama").value.trim(),
+        email: $("email").value.trim(),
+        jabatan: $("jabatanSelect").value,
+        unit: $("unit").value.trim()
+      };
+
+      if (index === "") {
+
+        if (employees.some(e => e.nip === item.nip)) {
+          alert("NIP sudah digunakan.");
+          return;
+        }
+
+        employees.push(item);
+
+      } else {
+
+        employees[Number(index)] = item;
+
+      }
+
+      saveData();
+
+      closeModal("employeeModal");
+
+      renderAll();
+
+    }
+  );
+
+  // Simpan kehadiran
+  $("attendanceForm").addEventListener(
+    "submit",
+    event => {
+
+      event.preventDefault();
+
+      const nip = $("attendanceEmployee").value;
+
+      const person = employees.find(
+        e => e.nip === nip
+      );
+
+      if (!person) return;
+
+      const tanggal = $("attendanceDate").value;
+      const status = $("attendanceStatus").value;
+
+      const index = attendance.findIndex(a =>
+        a.nip === nip &&
+        a.tanggal === tanggal
+      );
+
+      const record = {
+        nip,
+        nama: person.nama,
+        tanggal,
+        status
+      };
+
+      if (index >= 0) {
+        attendance[index] = record;
+      } else {
+        attendance.push(record);
+      }
+
+      saveData();
+
+      renderAll();
+
+      alert("Kehadiran berhasil disimpan.");
+
+    }
+  );
+
+  // Tampilkan data pertama kali
+  saveData();
+
+  renderAll();
+
+});
